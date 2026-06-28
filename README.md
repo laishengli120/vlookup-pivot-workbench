@@ -12,6 +12,13 @@
 - 保存本地预设，下次上传主表后一键套用并预览
 - 导出 Excel，包含透视表、上传数据、分组映射、清理后数据、未匹配名单和参数说明
 
+## 技术栈
+
+- React 19
+- Vite
+- `xlsx` / `xlsx-js-style`
+- `lucide-react`
+
 ## 本地运行
 
 ```bash
@@ -19,11 +26,27 @@ npm install
 npm run dev
 ```
 
+默认开发服务由 Vite 启动，浏览器打开终端提示的本地地址即可。
+
 ## 构建
 
 ```bash
 npm run build
 ```
 
-构建产物会输出到 `outputs/table-workbench`，GitHub Pages 工作流会自动发布该目录。
+构建产物会输出到 `outputs/table-workbench`。仓库中的 GitHub Pages 工作流会发布该目录。
 
+## 项目结构
+
+```text
+src/App.jsx              # 主界面与工作流状态
+src/lib/spreadsheet.js   # 表格读取、清洗、透视和导出逻辑
+src/styles.css           # 页面样式
+vite.config.js           # Vite 构建配置
+```
+
+## 使用建议
+
+- 上传前确认主表第一张工作表是需要处理的数据。
+- 先用预览确认表头、删除行数、数字列和分组映射无误，再导出。
+- 分组映射中的姓名最好与主表姓名列完全一致；未匹配名单可用于回查错别字或空格。
